@@ -5,8 +5,36 @@ those who use Smooth: what they will notice, in plain words.
 
 ## 0.5.1
 
-- Explorer now shows the project contributors, internal name and original filename in the file properties.
-- This AIMRAN-ai build includes a SHA-256 checksum and GitHub build provenance. Automatic updates still use fursonek/smooth.
+Smooth 0.5.1 adds Windows file details and a way to verify where the executable was built. The shell’s runtime code and third-party dependency versions are unchanged. Automatic updates still come from `fursonek/smooth`.
+
+### What changed
+
+| Build | Source | Result |
+| --- | --- | --- |
+| Before | `54532c4` on main | Original 0.5.0 file properties |
+| After | `814a988` on exe-details | Adds CompanyName (Smooth contributors), InternalName (smooth) and OriginalFilename (smooth.exe) |
+| Published | `3e90084` tagged v0.5.1 | Bumps the workspace version, checks all three properties and publishes a checksum and GitHub build attestation |
+
+Both [comparison builds](https://github.com/AIMRAN-ai/smooth/actions/runs/51932339264) compiled successfully on Windows. The [release workflow](https://github.com/AIMRAN-ai/smooth/actions/runs/51932276647) passed the locked workspace tests, release build, version check and Windows resource checks. The locked versions met the patched ranges for all five matching RustSec advisories reviewed at database revision `bc59f0e`.
+
+[Compare the original source with the release](https://github.com/AIMRAN-ai/smooth/compare/54532c464760170e32c128003fa35e560bff170e...v0.5.1)
+
+### Verify your download
+
+Download `smooth.exe` and `smooth.exe.sha256` from this release. In PowerShell, run the following commands with a recent GitHub CLI installed.
+
+```powershell
+(Get-FileHash .\smooth.exe -Algorithm SHA256).Hash
+gh attestation verify .\smooth.exe -R AIMRAN-ai/smooth
+```
+
+The published executable was downloaded and checked against the checksum. Its SHA-256 is
+
+```
+464c3dd50002a8c5555c2bbc36f335d3c46c7226d00c7045e0e6e6e41dc97938
+```
+
+If the hash differs or verification fails, stop before running the file. The executable has no Windows Authenticode signature. File properties and GitHub provenance do not establish malware safety. Defender detection and interactive desktop behavior were not tested. If Defender flags the file, keep protection enabled and the file quarantined. Include the detection name, security intelligence version, hash and release URL in a [Microsoft review request](https://www.microsoft.com/wdsi/filesubmission).
 
 ## 0.5.0
 
