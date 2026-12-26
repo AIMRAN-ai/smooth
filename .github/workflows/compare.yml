@@ -1,0 +1,27 @@
+name: Compare Windows builds
+on:
+  push:
+    branches: [compare-0.5.1]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - name: before
+            ref: 54532c464760170e32c128003fa35e560bff170e
+          - name: after
+            ref: 814a988070a812e10333f95aad3f55a8141bd3da
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - run: cargo build --release --locked -p smooth-shell
+      - run: Copy-Item target/release/smooth.exe ${{ matrix.name }}.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.name }}.exe
