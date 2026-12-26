@@ -100,13 +100,19 @@ Replacing a part of the system is only acceptable if it can never leave you with
 
 ## Getting it
 
-Download `smooth.exe` from the [latest release](https://github.com/fursonek/smooth/releases/latest). It is one file:
+Download `smooth.exe` from the [latest release](https://github.com/AIMRAN-ai/smooth/releases/latest). It is one file:
 
 ```
 smooth.exe --try        beside the Windows taskbar, no keys taken
 smooth.exe              the real thing
 smooth.exe --install    copies it to your programs, with a shortcut
 ```
+
+This fork still checks fursonek/smooth for automatic updates. For this fork’s 0.5.1 release, compare
+`(Get-FileHash .\smooth.exe -Algorithm SHA256).Hash` with the published checksum and run
+`gh attestation verify smooth.exe -R AIMRAN-ai/smooth`. These checks establish origin and integrity, not safety.
+If Defender flags the file, leave protection enabled and keep it quarantined. Report the detection name,
+security intelligence version, release URL and SHA-256 through [Microsoft’s submission portal](https://www.microsoft.com/wdsi/filesubmission).
 
 The file is not signed, so Windows may warn about it the first time. To build it yourself, get [Rust](https://rustup.rs) and the
 Visual Studio C++ build tools, and run `cargo build --release`; the program is then in `target\release`.

@@ -3,6 +3,11 @@
 What is under a version here becomes the text of its release, and what the program shows before it updates. So it is written for
 those who use Smooth: what they will notice, in plain words.
 
+## 0.5.1
+
+- Explorer now shows the project contributors, internal name and original filename in the file properties.
+- This AIMRAN-ai build includes a SHA-256 checksum and GitHub build provenance. Automatic updates still use fursonek/smooth.
+
 ## 0.5.0
 
 ### New

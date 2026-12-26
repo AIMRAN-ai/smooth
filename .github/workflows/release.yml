@@ -5,6 +5,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -28,5 +30,16 @@ jobs:
       - run: cargo build --release --locked -p smooth-shell
       - name: It says what it should
         run: test "$(target/release/smooth.exe --version | tr -d '\r')" = "Smooth ${TAG#v}"
+      - name: Verify Windows resources and record checksum
+        shell: pwsh
+        run: |
+          $info = (Get-Item target/release/smooth.exe).VersionInfo
+          if ($info.OriginalFilename -cne 'smooth.exe' -or $info.InternalName -cne 'smooth' -or $info.CompanyName -cne 'Smooth contributors') { throw 'Missing file details' }
+          $hash = (Get-FileHash target/release/smooth.exe -Algorithm SHA256).Hash
+          "$hash  smooth.exe" | Set-Content smooth.exe.sha256 -Encoding ascii
+      # Lets anyone check that the file was built here, from this source.
+      - uses: actions/attest@v4
+        with:
+          subject-path: target/release/smooth.exe
       # Running copies look for a file of this name, and compare it with the sum GitHub keeps.
-      - run: gh release create "$TAG" target/release/smooth.exe --verify-tag --title "Smooth ${TAG#v}" --notes-file notes.md
+      - run: gh release create "$TAG" target/release/smooth.exe smooth.exe.sha256 --verify-tag --title "Smooth ${TAG#v}" --notes-file notes.md
